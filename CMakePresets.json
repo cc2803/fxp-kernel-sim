@@ -1,0 +1,91 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Release (-O3)",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "debug",
+            "displayName": "Debug",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "sanitize",
+            "displayName": "Release + sanitizer test targets",
+            "description": "Builds fxp_tests plus ASan/UBSan-instrumented copies of the suite where the toolchain supports them.",
+            "inherits": "base",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "FXP_SANITIZER_TESTS": "address;undefined"
+            }
+        },
+        {
+            "name": "ci",
+            "displayName": "CI (Release, warnings as errors)",
+            "inherits": "release",
+            "cacheVariables": {
+                "FXP_WARNINGS_AS_ERRORS": "ON"
+            }
+        },
+        {
+            "name": "ci-sanitize",
+            "displayName": "CI (sanitizers, warnings as errors)",
+            "inherits": "sanitize",
+            "cacheVariables": {
+                "FXP_WARNINGS_AS_ERRORS": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "release", "configurePreset": "release" },
+        { "name": "debug", "configurePreset": "debug" },
+        { "name": "sanitize", "configurePreset": "sanitize" },
+        { "name": "ci", "configurePreset": "ci" },
+        { "name": "ci-sanitize", "configurePreset": "ci-sanitize" }
+    ],
+    "testPresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error", "stopOnFailure": false }
+        },
+        { "name": "release", "inherits": "base", "configurePreset": "release" },
+        { "name": "debug", "inherits": "base", "configurePreset": "debug" },
+        {
+            "name": "sanitize",
+            "inherits": "base",
+            "configurePreset": "sanitize",
+            "filter": { "include": { "label": "sanitizer" } }
+        },
+        { "name": "ci", "inherits": "base", "configurePreset": "ci" },
+        {
+            "name": "ci-sanitize",
+            "inherits": "base",
+            "configurePreset": "ci-sanitize",
+            "filter": { "include": { "label": "sanitizer" } }
+        }
+    ]
+}
