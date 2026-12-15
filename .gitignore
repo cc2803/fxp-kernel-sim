@@ -1,0 +1,21 @@
+# Build trees
+/build/
+/out/
+/cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
+
+# Generated vectors and reports from local runs
+/golden/
+/results/
+
+# Editors and IDEs
+.vs/
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS noise
+.DS_Store
+Thumbs.db
