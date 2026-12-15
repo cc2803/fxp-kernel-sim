@@ -121,9 +121,10 @@ TEST(Quantize, OverflowFollowsPolicy) {
 
 TEST(Quantize, NonFiniteAndHugeInputs) {
     const QFormat f = sq(3, 12);
+    constexpr double kInf = std::numeric_limits<double>::infinity();
     EXPECT_EQ(fxp::quantize(std::nan(""), f, kRne, kWrap), (Quantized{0, true}));
-    EXPECT_EQ(fxp::quantize(INFINITY, f, kRne, kWrap), (Quantized{f.max_raw(), true}));
-    EXPECT_EQ(fxp::quantize(-INFINITY, f, kRne, kSat), (Quantized{f.min_raw(), true}));
+    EXPECT_EQ(fxp::quantize(kInf, f, kRne, kWrap), (Quantized{f.max_raw(), true}));
+    EXPECT_EQ(fxp::quantize(-kInf, f, kRne, kSat), (Quantized{f.min_raw(), true}));
     EXPECT_EQ(fxp::quantize(1e300, f, kRne, kSat), (Quantized{f.max_raw(), true}));
     // Beyond the exact 128-bit path: a multiple of 2^16, so it wraps to zero.
     EXPECT_EQ(fxp::quantize(std::ldexp(1.0, 200), f, kRne, kWrap), (Quantized{0, true}));
