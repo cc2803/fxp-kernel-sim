@@ -7,6 +7,8 @@ configure_file("${PROJECT_SOURCE_DIR}/include/fxp/version.hpp.in"
 set(FXP_CORE_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/accumulator.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/arith.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/kernels/config.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/kernels/kernels.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/policies.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/qformat.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/version.cpp")
