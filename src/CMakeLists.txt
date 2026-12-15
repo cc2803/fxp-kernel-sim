@@ -5,6 +5,7 @@ configure_file("${PROJECT_SOURCE_DIR}/include/fxp/version.hpp.in"
 # instrumented variants (see fxp_add_core_library) can be created from any
 # directory without re-listing sources.
 set(FXP_CORE_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/accumulator.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/arith.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/policies.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/qformat.cpp"
