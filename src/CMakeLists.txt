@@ -6,6 +6,9 @@ configure_file("${PROJECT_SOURCE_DIR}/include/fxp/version.hpp.in"
 # directory without re-listing sources.
 set(FXP_CORE_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/accumulator.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/analysis/metrics.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/analysis/rng.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/analysis/stimulus.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/arith.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/kernels/config.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/kernels/kernels.cpp"
