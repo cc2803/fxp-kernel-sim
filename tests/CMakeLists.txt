@@ -11,6 +11,14 @@ set(FXP_TEST_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/test_rounding.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/test_version.cpp")
 
+# When the CLI is built, its command sources are compiled straight into each
+# test binary, so the sanitizer variants exercise the CLI as well.
+get_property(FXP_CLI_SOURCES GLOBAL PROPERTY FXP_CLI_SOURCES)
+get_property(FXP_CLI_INCLUDE_DIR GLOBAL PROPERTY FXP_CLI_INCLUDE_DIR)
+if(FXP_CLI_SOURCES)
+    list(APPEND FXP_TEST_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/test_cli.cpp" ${FXP_CLI_SOURCES})
+endif()
+
 # fxp_add_test_executable(<name> <core-library-target>)
 #
 # One GoogleTest binary containing every test source, linked against the given
@@ -18,6 +26,9 @@ set(FXP_TEST_SOURCES
 function(fxp_add_test_executable name core_target)
     add_executable(${name} ${FXP_TEST_SOURCES})
     target_link_libraries(${name} PRIVATE ${core_target} GTest::gtest_main)
+    if(FXP_CLI_INCLUDE_DIR)
+        target_include_directories(${name} PRIVATE "${FXP_CLI_INCLUDE_DIR}")
+    endif()
     fxp_target_defaults(${name})
 endfunction()
 
