@@ -255,9 +255,17 @@ int cmd_info(const ParsedArgs& args, std::ostream& out) {
         const QFormat f = format_option(text, "format");
         out << f.to_string() << "\n";
         out << std::format("  signedness   {}\n", f.is_signed() ? "signed" : "unsigned");
-        out << std::format("  word length  {} bits ({}{} integer + {} fractional)\n",
-                           f.word_length(), f.is_signed() ? "1 sign + " : "", f.integer_bits(),
-                           f.fractional_bits());
+        if (f.integer_bits() >= 0) {
+            out << std::format("  word length  {} bits ({}{} integer + {} fractional)\n",
+                               f.word_length(), f.is_signed() ? "1 sign + " : "",
+                               f.integer_bits(), f.fractional_bits());
+        } else {
+            // Negative integer bits: the binary point sits above the word's MSB.
+            out << std::format(
+                "  word length  {} bits ({}{} stored bits; binary point {} bits above the MSB)\n",
+                f.word_length(), f.is_signed() ? "1 sign + " : "",
+                f.word_length() - (f.is_signed() ? 1 : 0), -f.integer_bits());
+        }
         out << std::format("  resolution   {:.10g} (2^-{})\n", f.resolution(), f.fractional_bits());
         out << std::format("  range        [{:.10g}, {:.10g}]\n", f.min_value(), f.max_value());
         out << std::format("  raw range    [{}, {}]  hex [{}, {}]\n", f.min_raw(), f.max_raw(),
@@ -327,7 +335,7 @@ int cmd_sweep(const ParsedArgs& args, std::ostream& out) {
             throw std::runtime_error("cannot open " + path.string() + " for writing");
         }
         fxp::analysis::write_sweep_csv(result, csv);
-        out << "csv written to " << path.string() << "\n";
+        out << "csv written to " << path.generic_string() << "\n";
     }
     return kExitOk;
 }
@@ -371,11 +379,11 @@ int cmd_golden(const ParsedArgs& args, std::ostream& out) {
     out << "files:\n";
     for (const auto& f : summary.vectors) {
         out << std::format("  {:<9} {:<4} {}\n", f.role, fxp::golden::to_string(f.format),
-                           f.path.string());
+                           f.path.generic_string());
     }
-    out << std::format("  {:<9} {:<4} {}\n", "manifest", "json", summary.manifest.string());
+    out << std::format("  {:<9} {:<4} {}\n", "manifest", "json", summary.manifest.generic_string());
     if (!summary.sv_header.empty()) {
-        out << std::format("  {:<9} {:<4} {}\n", "params", "svh", summary.sv_header.string());
+        out << std::format("  {:<9} {:<4} {}\n", "params", "svh", summary.sv_header.generic_string());
     }
     return kExitOk;
 }

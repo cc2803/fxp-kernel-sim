@@ -110,6 +110,10 @@ TEST(Cli, Info) {
     EXPECT_NE(r.out.find("16 bits (1 sign + 3 integer + 12 fractional)"), std::string::npos);
     EXPECT_NE(r.out.find("hex [8000, 7fff]"), std::string::npos);
     EXPECT_NE(r.out.find("range        [0, 0.99609375]"), std::string::npos);
+    const CliResult negative = invoke({"info", "sQ-2.17"});
+    EXPECT_NE(negative.out.find("16 bits (1 sign + 15 stored bits; binary point 2 bits above the MSB)"),
+              std::string::npos)
+        << negative.out;
     EXPECT_EQ(invoke({"info", "sQ99.0"}).code, fxpsim::kExitUsage);
     EXPECT_EQ(invoke({"info"}).code, fxpsim::kExitUsage);
 }
@@ -169,6 +173,7 @@ TEST(Cli, GoldenThenVerifyRoundTrip) {
                           "--out", dir.string(), "--vector-formats", "hex,raw"});
     ASSERT_EQ(g.code, fxpsim::kExitOk) << g.err;
     EXPECT_NE(g.out.find("fir_expected.hex"), std::string::npos);
+    EXPECT_EQ(g.out.find('\\'), std::string::npos);  // portable '/' separators only
     EXPECT_NE(g.out.find("accuracy vs double reference"), std::string::npos);
     EXPECT_TRUE(std::filesystem::exists(dir / "fir_params.svh"));
     EXPECT_TRUE(std::filesystem::exists(dir / "fir_manifest.json"));
