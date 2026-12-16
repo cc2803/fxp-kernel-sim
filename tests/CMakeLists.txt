@@ -5,6 +5,7 @@ set(FXP_TEST_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/test_analysis.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/test_arith.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/test_fixed.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/test_golden.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/test_kernels.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/test_qformat.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/test_rounding.cpp"
